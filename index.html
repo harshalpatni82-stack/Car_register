@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking - Responsive Auto Rental</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>AutoRent</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cars">Cars</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#" id="bookingLink">Book Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Book Your Dream Car Today</h1>
+                <p>Premium vehicles at unbeatable prices. Responsive design for seamless booking on any device.</p>
+                <button class="cta-btn" id="heroBookBtn">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search/Filter -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Search cars by model, type...">
+                <select id="carType">
+                    <option value="">All Types</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="suv">SUV</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="sports">Sports</option>
+                </select>
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Catalog -->
+    <section id="cars" class="cars-section">
+        <div class="container">
+            <h2>Available Vehicles</h2>
+            <div id="carsGrid" class="cars-grid">
+                <!-- Cars populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Your Car</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Selected Car:</label>
+                    <input type="text" id="selectedCar" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pickup Date:</label>
+                        <input type="date" id="pickupDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dropoff Date:</label>
+                        <input type="date" id="dropoffDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pickup Location:</label>
+                        <select id="pickupLoc" required>
+                            <option value="">Select Location</option>
+                            <option value="airport">Airport</option>
+                            <option value="downtown">Downtown</option>
+                            <option value="hotel">Hotel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Driver Age:</label>
+                        <input type="number" id="driverAge" min="18" max="99" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Extras:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="gps"> GPS ($10/day)</label>
+                        <label><input type="checkbox" value="insurance"> Insurance ($15/day)</label>
+                        <label><input type="checkbox" value="childseat"> Child Seat ($5/day)</label>
+                    </div>
+                </div>
+                <div class="total-price">
+                    <strong>Total: $<span id="totalPrice">0</span></strong>
+                </div>
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 AutoRent. All rights reserved. | Responsive Car Booking Demo</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
